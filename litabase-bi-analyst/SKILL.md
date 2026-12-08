@@ -13,8 +13,9 @@ Source: https://github.com/ashiqahmed005/litabase (MIT, Node.js/Express backend 
 
 ## 0. Check Litabase is running
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3000 — check `GET /api/health`
+Run the bundled check first: `./scripts/check-litabase.sh`
+(or check manually — Frontend: http://localhost:5173, Backend: http://localhost:3000 — `GET /api/health` must return `{"status":"ok"}`).
+If the check fails, do not guess at connections — fix Litabase first.
 - If it is not running, start it:
   ```bash
   git clone https://github.com/ashiqahmed005/litabase.git
