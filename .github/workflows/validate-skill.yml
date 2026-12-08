@@ -1,0 +1,27 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md
+        run: python3 litabase-bi-analyst/scripts/validate-skill.py litabase-bi-analyst/SKILL.md
+      - name: Check Litabase health script is executable
+        run: test -x litabase-bi-analyst/scripts/check-litabase.sh
+      - name: Check required files exist
+        run: |
+          test -f litabase-bi-analyst/SKILL.md
+          test -f litabase-bi-analyst/references/example-queries.sql
+          test -f litabase-bi-analyst/references/example-output.md
+          test -f README.md
+          test -f LICENSE
