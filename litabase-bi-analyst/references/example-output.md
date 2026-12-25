@@ -1,7 +1,11 @@
 # Example output — demo shop database
 
-Verified 2026-12-08 against the real Litabase API (see `TEST-RESULTS.md`).
-Demo DB: Postgres `shop` on localhost:5433, user `demo`, tables
+Historical example: recorded 2026-12-08 against an earlier Litabase commit
+(see `TEST-RESULTS.md`). The seed data and SQL are unchanged, but the demo login
+is now `demo_reader` / `demo` and current Litabase releases require a bootstrap
+code for the first admin and enforce read-only source logins.
+
+Demo DB: Postgres `shop` on localhost:5433, user `demo_reader`, tables
 `categories, products, customers, orders, order_items` (4,000 orders).
 
 ## Prompt
@@ -18,7 +22,8 @@ FROM order_items oi
 JOIN products p  ON p.id  = oi.product_id
 JOIN categories c ON c.id = p.category_id
 GROUP BY c.name
-ORDER BY revenue DESC;
+ORDER BY revenue DESC
+LIMIT 1000;
 ```
 
 ## Result — bar chart, 8 rows, 16 ms
@@ -33,6 +38,8 @@ ORDER BY revenue DESC;
 | Beauty | 43,540.59 |
 | Toys | 36,814.21 |
 | Grocery | 14,651.60 |
+
+Widget config: `chart_type: "bar"`, `chart_config: { "x_column": "category", "y_column": "revenue", "number_format": "currency" }`.
 
 ## Prompt
 
@@ -55,4 +62,5 @@ ORDER BY revenue DESC;
 | 2023-11 | 21,908.87 |
 | 2023-12 | 23,847.52 |
 
-Only `status = 'completed'` orders are included.
+Only `status = 'completed'` orders are included. Widget config:
+`chart_type: "line"`, `chart_config: { "x_column": "month", "y_column": "revenue", "number_format": "currency" }`.

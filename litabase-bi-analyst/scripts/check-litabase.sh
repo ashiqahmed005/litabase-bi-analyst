@@ -20,4 +20,5 @@ curl -fsS --max-time 5 -o /dev/null "$FRONTEND" \
   || fail "frontend not reachable at $FRONTEND"
 
 echo "OK: Litabase is running (backend $BACKEND, frontend $FRONTEND)"
-echo "Next: connect the demo shop DB (localhost:5433, shop/demo/demo) or your own read-only database."
+echo "Next: open the sample project as an admin, or connect the read-only demo shop DB (localhost:5433, shop/demo_reader/demo) or your own read-only database."
+echo "Optional ClickHouse demo: start with ./dev.sh --clickhouse, then connect localhost:8123 analytics/demo_reader/demo."
