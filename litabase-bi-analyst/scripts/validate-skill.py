@@ -5,8 +5,8 @@ Usage: python3 scripts/validate-skill.py [path/to/SKILL.md]
 Exit 0 if valid, 1 with a clear error otherwise.
 Checks: YAML frontmatter exists; name is kebab-case, 1-64 chars, and
 matches the parent folder name; description is 1-1024 chars; body
-mentions the required workflow steps (demo first, read-only, schema,
-SQL preview, dashboard, schedule).
+mentions the required workflow topics (demo, read-only, SELECT, schema,
+dashboard, schedule, sample, ClickHouse, bootstrap).
 """
 import re
 import sys
@@ -42,7 +42,7 @@ if not 1 <= len(desc) <= 1024:
     fail(f"frontmatter: 'description' must be 1-1024 chars, got {len(desc)}")
 
 body = text[m.end():]
-for required in ("demo", "read-only", "SELECT", "dashboard", "schedule"):
+for required in ("demo", "read-only", "SELECT", "schema", "dashboard", "schedule", "sample", "ClickHouse", "bootstrap"):
     if required.lower() not in body.lower():
         fail(f"body: missing required topic {required!r}")
 

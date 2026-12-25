@@ -1,6 +1,7 @@
 -- ============================================================
 --  Litabase Example Queries
---  Connection: host=example-db  port=5432  db=shop  user=demo  pass=demo
+--  Connection: host=localhost  port=5433  db=shop  user=demo_reader  pass=demo
+--  (Inside Docker Compose the host is example-db on port 5432.)
 -- ============================================================
 
 
